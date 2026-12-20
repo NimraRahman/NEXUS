@@ -1,0 +1,16 @@
+dataset,policy,metric,comparison,mean_paired_delta,paired_bootstrap_ci95_low,paired_bootstrap_ci95_high,holm_adjusted_p_value,ci_contains_zero
+CADETS_E3,random,mean_precision_across_record_budgets,seeded_random_minus_chronological,0.001078,0.000758,0.001411,0.02016413,False
+CADETS_E3,random,mean_precision_across_record_budgets,time_stratified_15m_minus_chronological,0.000826,0.000551,0.001101,0.02352072,False
+FIVEDIRECTIONS_E3,degree_based,mean_precision_across_record_budgets,seeded_random_minus_chronological,0.00575,0.002905,0.00859,1.392828e-8,False
+FIVEDIRECTIONS_E3,degree_based,mean_precision_across_record_budgets,time_stratified_15m_minus_chronological,0.00838,0.005994,0.01063,8.348144e-15,False
+FIVEDIRECTIONS_E3,combined_activity_reliability,mean_recall_across_record_budgets,seeded_random_minus_chronological,0.001525,0.00054,0.00252,0.005880245,False
+FIVEDIRECTIONS_E3,degree_based,mean_recall_across_record_budgets,seeded_random_minus_chronological,0.003552,0.001038,0.005845,0.002268636,False
+FIVEDIRECTIONS_E3,degree_based,mean_recall_across_record_budgets,time_stratified_15m_minus_chronological,0.003868,0.001473,0.006033,4.124122e-8,False
+FIVEDIRECTIONS_E3,combined_activity_reliability,normalized_recovery_auc,seeded_random_minus_chronological,0.001531,0.000526,0.002519,0.005880245,False
+THEIA_E3,activity_only,mean_precision_across_record_budgets,seeded_random_minus_chronological,-0.000813,-0.001227,-0.000376,0.0003284988,False
+THEIA_E3,random,mean_precision_across_record_budgets,seeded_random_minus_chronological,-0.000074,-0.000109,-0.000037,0.01600886,False
+THEIA_E3,activity_only,mean_recall_across_record_budgets,seeded_random_minus_chronological,-0.002588,-0.004859,0.00002,0.001220746,True
+THEIA_E3,random,mean_recall_across_record_budgets,seeded_random_minus_chronological,-0.000359,-0.00067,-0.000018,0.001706868,False
+THEIA_E3,activity_only,normalized_recovery_auc,seeded_random_minus_chronological,-0.002862,-0.004988,-0.000569,0.000189426,False
+THEIA_E3,activity_only,normalized_recovery_auc,time_stratified_15m_minus_chronological,-0.001273,-0.003747,0.001613,0.04198983,True
+THEIA_E3,random,normalized_recovery_auc,seeded_random_minus_chronological,-0.000433,-0.000794,-0.000031,0.001706868,False
