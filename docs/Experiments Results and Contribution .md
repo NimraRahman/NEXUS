@@ -2,6 +2,7 @@
 
 ## 1. Experimental inventory
 
+
 | Stage | Scope | Status |
 |---|---|---|
 | Exploratory V1 | Early event/window ranking, simulated fault diagnosis, trust gating and EIG targeting | Completed exploratory run; weak/unstable findings |
