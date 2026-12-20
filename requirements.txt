@@ -1,0 +1,11 @@
+numpy
+pandas
+duckdb
+pyarrow
+scikit-learn
+matplotlib
+psutil
+joblib
+networkx
+requests
+huggingface_hub
