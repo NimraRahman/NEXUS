@@ -1,4 +1,4 @@
-# NEXUS notebooks
+# NEXUS
 
 The notebooks are Colab-oriented entry points for the completed experiment stages. Corresponding standalone Python implementations are under src/.
 
