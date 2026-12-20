@@ -3,7 +3,7 @@
 ## Included artifacts
 
 - src/ contains standalone Python sources for the corrected V2 pipeline, observation-reliability extension, RQ3A node-budget study, RQ3B equal-record-budget study, and timestamp-safe pagination robustness experiment.
-- notebooks/ contains Colab-oriented notebooks for those completed stages and a clearly marked unexecuted HGNN prototype.
+- notebooks/ contains Colab-oriented notebooks for the completed V2, observation-reliability, RQ3A, RQ3B, and pagination experiments.
 - results/ contains compact CSV summaries and visualisations.
 - docs/PROJECT_RESULTS_AND_CONTRIBUTIONS.md records the experiment inventory, population, metrics, and limitations.
 
