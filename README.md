@@ -87,6 +87,7 @@ Two significant rows have adjusted p-values below .05 while the supplied bootstr
 - [2026 literature comparison (16 related works)](docs/2026_LITERATURE_COMPARISON.md)
 - [Methodology and limitations](docs/METHODOLOGY_AND_LIMITATIONS.md)
 - [Statistical interpretation and checks](docs/STATISTICAL_INTERPRETATION.md)
+- [Reproduction guide and artifact provenance](docs/REPRODUCTION.md)
 - [Results CSV index](results/README.md)
 - [Reproduction code](src/)
 
