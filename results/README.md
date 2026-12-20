@@ -1,6 +1,6 @@
-# Results directory
+# Results 
 
-This directory stores compact, versioned summaries extracted from completed NEXUS runs.
+This section stores compact, versioned summaries extracted from completed NEXUS runs.
 
 ## Project-wide tables
 
