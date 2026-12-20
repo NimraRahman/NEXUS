@@ -1,0 +1,22 @@
+stage,dataset,task,main_metric,value,status,interpretation
+Exploratory V1,FiveDirections,Window proxy detection,AP/ROC-AUC/F1,0.061846/0.725507/0.000000,Exploratory; 4 positives,Sparse positives; weak operating point
+Exploratory V1,THEIA,Window proxy detection,AP/ROC-AUC/F1,0.025282/0.452295/0.028571,Exploratory; 4 positives,Near-chance ranking
+Exploratory V1,CADETS,Window proxy detection,AP/ROC-AUC/F1,0.047185/0.745962/0.057143,Exploratory; 8 positives,Small positive count
+V2 RQ1,FiveDirections,Endpoint-touch event proxy,AP/ROC-AUC/F1/BA,0.120028/0.564273/0.023211/0.495481,Completed,AP only 1.06x prevalence
+V2 RQ1,THEIA,Endpoint-touch event proxy,AP/ROC-AUC/F1/BA,0.131587/0.925624/0.246575/0.737408,Completed,Best V2 ranking signal; proxy labels
+V2 RQ1,CADETS,Endpoint-touch event proxy,AP/ROC-AUC/F1/BA,0.130857/0.520555/0.011710/0.496655,Completed,AP below prevalence
+V2 RQ5,FiveDirections held out,Cross-domain transfer,AP/ROC-AUC/F1,0.159263/0.673976/0.198826,Completed,Weak transfer
+V2 RQ5,THEIA held out,Cross-domain transfer,AP/ROC-AUC/F1,0.014022/0.490183/0.020758,Completed,Near-chance transfer
+V2 RQ5,CADETS held out,Cross-domain transfer,AP/ROC-AUC/F1,0.203334/0.567669/0.281387,Completed,"Modest, threshold-sensitive transfer"
+Observation reliability,FiveDirections,Clean Isolation Forest,AP/ROC-AUC/MCC,0.117479/0.555524/-0.022291,Completed,Weak baseline
+Observation reliability,THEIA,Clean Isolation Forest,AP/ROC-AUC/MCC,0.102523/0.909295/0.222327,Completed,Top-100 precision/recall remain low
+Observation reliability,CADETS,Clean Isolation Forest,AP/ROC-AUC/MCC,0.136694/0.547090/-0.032917,Completed,Weak baseline
+RQ3A node budget,CADETS,Recall vector activity/reliability/combined/degree/random,Mean recall,0.0030/0.1707/0.0039/0.9070/0.0036,675 episodes,Degree returns many more records
+RQ3A node budget,FiveDirections,Recall vector activity/reliability/combined/degree/random,Mean recall,0.2949/0.5992/0.4354/0.8201/0.0130,675 episodes,Node budget not equal record cost
+RQ3A node budget,THEIA,Recall vector activity/reliability/combined/degree/random,Mean recall,0.2955/0.3033/0.4001/0.6040/0.0053,675 episodes,Node budget not equal record cost
+RQ3B equal record budget,CADETS,Best policy random,Recall/precision/nAUC,0.029917/0.025020/0.033923,675 episodes,Random best
+RQ3B equal record budget,FiveDirections,Best policy activity-only,Recall/precision/nAUC,0.152559/0.068920/0.174545,675 episodes,Activity-only best
+RQ3B equal record budget,THEIA,Best policy activity-only,Recall/precision/nAUC,0.071180/0.007262/0.081763,675 episodes,Activity-only best
+Pagination,CADETS,Random recall by chronological/seeded/time-stratified,Recall,0.029917/0.029993/0.029956,675 episodes; exact baseline,Policy stable; some precision shifts
+Pagination,FiveDirections,Activity recall by chronological/seeded/time-stratified,Recall,0.152559/0.159505/0.159270,675 episodes; exact baseline,Policy stable; secondary rankings shift
+Pagination,THEIA,Activity recall by chronological/seeded/time-stratified,Recall,0.071180/0.068592/0.070981,675 episodes; exact baseline,Policy stable; some metrics shift
