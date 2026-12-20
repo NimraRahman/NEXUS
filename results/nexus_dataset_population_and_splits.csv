@@ -1,0 +1,4 @@
+dataset,platform,sampled_events,train_events,validation_events,test_events,test_endpoint_touch_proxy_positives,mapped_threatrace_nodes
+FIVEDIRECTIONS_E3,Windows,80640,40320,13440,26880,3031,424
+THEIA_E3,Linux,63316,28420,5356,29540,469,25354
+CADETS_E3,FreeBSD,133700,81760,13440,38500,5340,12851
