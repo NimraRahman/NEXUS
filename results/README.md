@@ -5,7 +5,7 @@ This directory stores compact, versioned summaries extracted from completed NEXU
 ## Project-wide tables
 
 - complete_project_results_matrix.csv — key results across exploratory V1, corrected V2, the observation-reliability extension, RQ3A, RQ3B, and pagination robustness.
-- literature_comparison_2026.csv — NEXUS plus 13 independently verified 2026 related studies, with publication status, reported metrics, source URL, and comparability notes.
+- literature_comparison_2026.csv — NEXUS plus 17 independently verified 2026 related studies, with publication status, reported metrics, source URL, and comparability notes.
 - nexus_dataset_population_and_splits.csv — principal sample sizes, temporal splits, and ThreaTrace mapping counts.
 
 ## V2 and observation reliability
