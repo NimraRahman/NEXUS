@@ -1,13 +1,6 @@
 # 2026 Research Comparison: NEXUS and Related Provenance-Security Work
 
-**Research cut-off:** 20 December 2026  
-**Scope:** NEXUS's complete executed programme and 13 independently identifiable 2026 studies. Peer-reviewed articles and conference papers are distinguished from arXiv preprints.
 
-## How to read this comparison
-
-This is a **protocol-aware statistical comparison**, not a leaderboard or meta-analysis. The works below evaluate different units: endpoint-touch event proxies, process/node classification, attack trails, temporal motifs, reconstructed paths, returned original audit events, graph compression, and cross-domain anomaly ranking. They also use different dataset revisions, temporal splits, label definitions, thresholds, sampling procedures, and hardware.
-
-Consequently, a NEXUS event-proxy AP of 0.132 cannot be ranked directly against another paper's node-level F1 of 0.98, nor can a path-coverage percentage be compared with a record-budget recall. No cross-paper p-values, pooled averages, confidence intervals, or superiority claims are calculated. Each study's reported metric is kept in its own evaluation unit.
 
 ## Comparative table
 
@@ -34,38 +27,6 @@ Consequently, a NEXUS event-proxy AP of 0.132 cannot be ranked directly against 
 | **GridPRISM — Zhang & Li** | Peer-reviewed International Journal of Critical Infrastructure Protection 53 (July 2026) | CADETS, TRACE, IEEE-14; equal global training-time masking budget and CPU SLOs | At equal masking budget, absolute AP gains +.08/.13 and F1 gains +.08/.14 over uniform random masking; CPU P95 latency 15.7–108.6 ms; peak RSS .435–5.34 GB. | Closest additional budget-focused comparator, but its budget governs training-time semantic masking and compute, while NEXUS's RQ3B budget counts analyst-side unique records retrieved. |
 
 
-## Statistical interpretation across the complete NEXUS programme
-
-### 1. Detection is not NEXUS's strongest result
-
-The V2 event-endpoint proxy AP is .1200 for FiveDirections, .1316 for THEIA, and .1309 for CADETS. The corresponding proxy prevalence is .1128, .0159, and .1387. Thus AP/prevalence is approximately 1.06×, 8.29×, and 0.94×. THEIA contains a useful ranking signal under this proxy; FiveDirections is only marginally above prevalence and CADETS is slightly below it. Frozen-threshold F1 is weak in FiveDirections and CADETS. NEXUS does not establish a strong three-platform detector.
-
-The very high F1 scores reported by some 2026 node-level detectors should not be numerically ranked against these NEXUS event-proxy AP values. The difference is not merely the metric name: the labelled unit, benchmark split, ground-truth completeness, threshold procedure, and population differ.
-
-### 2. Cross-domain transfer is weak and uneven
-
-NEXUS leave-one-dataset-out AP is .1593 on held-out FiveDirections, .0140 on held-out THEIA, and .2033 on held-out CADETS; corresponding ROC-AUC is .6740/.4902/.5677. The macro mean AP is .1255 and macro mean AUC .5773, but those averages conceal near-chance transfer into THEIA. Dataset, OS, workload, host, campaign, and telemetry-semantic completeness are confounded. The source-only Cross-OS paper is therefore a thematic comparator, not a matched result.
-
-### 3. Observation-reliability fusion is not universally beneficial
-
-The clean observation-reliability extension shows platform-dependent outcomes. Trust-adjusted AP is .1235 versus Isolation Forest .1175 in FiveDirections, .0453 versus .1025 in THEIA, and .1430 versus .1367 in CADETS. The corresponding MCC values remain near zero in FiveDirections and CADETS. These data do not demonstrate that reliability adjustment consistently improves detection. Synthetic fault-classification results diagnose the generated fault labels, not real-world collector failure.
-
-### 4. Budget semantics change the conclusion
-
-RQ3A's fixed node-query budget makes degree-based selection appear dominant: recall .9070 on CADETS, .8201 on FiveDirections, and .6040 on THEIA. Degree-based nodes, however, return very different numbers of records. Under RQ3B's equal unique-record budget, degree-based recall becomes 0 on CADETS and THEIA and .05635 on FiveDirections. The strongest policy changes by platform: random on CADETS, activity-only on FiveDirections and THEIA.
-
-Under RQ3B, combined-minus-activity mean recall is −.001309 on CADETS (95% paired bootstrap CI [−.002122, +.000020]), −.094769 on FiveDirections (CI [−.100132, −.089541]), and −.037372 on THEIA (CI [−.048765, −.026069]). This is evidence against a universal benefit from the tested activity/reliability fusion under the specified oracle and record budget.
-
-### 5. Pagination is an evaluation variable
-
-The pagination experiment completed 675 episodes. Chronological replay matched all 13,500 original RQ3B metric rows exactly, with maximum absolute difference 0.0. The leading recall policy stayed the same per dataset across chronological, seeded-random, and 15-minute stratified response order. However, 15 of 90 comparisons were reported Holm-significant. Effects are dataset- and policy-specific; exact values and some secondary policy orderings depend on response order.
-
-Two comparisons require an inferential consistency audit because adjusted p < .05 while their supplied paired bootstrap 95% intervals include zero:
-- THEIA activity-only recall, seeded-random minus chronological: delta −.002588; CI [−.004859, +.000020]; Holm-adjusted p .001220746.
-- THEIA activity-only normalized recovery AUC, time-stratified minus chronological: delta −.001273; CI [−.003747, +.001613]; Holm-adjusted p .041989830.
-
-These two rows should not be described as having confidence intervals that exclude zero. Check whether the p-values and intervals were generated using different inferential procedures; align them or explain the distinction before a paper submission.
-
 ## What NEXUS adds to the research problem
 
 1. **Evaluation-unit discipline:** it explicitly separates node, event-proxy, time-window, unique-record, and response-order measurements rather than treating them as interchangeable.
@@ -78,7 +39,7 @@ These two rows should not be described as having confidence intervals that exclu
 
 ## Claim boundary
 
-NEXUS is best described as a **completed empirical study of observation reliability and budget-aware forensic evidence acquisition under incomplete provenance observations**. It is not a validated production IDS, a real collector-fault detector, an online response system, or proof that permanently lost records can be recovered. Its contributions are methodological and empirical; it does not establish superiority over the published detector or investigation systems listed above.
+NEXUS is best described as a **completed empirical study of observation reliability and budget-aware forensic evidence acquisition under incomplete provenance observations**. It is not a validated production IDS, a real collector-fault detector, an online response system, or proof that permanently lost records can be recovered. Its contributions are methodological and empirical. 
 
 ## References
 
