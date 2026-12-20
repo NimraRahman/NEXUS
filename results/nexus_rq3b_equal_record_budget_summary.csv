@@ -1,0 +1,16 @@
+dataset,policy,mean_recall_across_record_budgets,mean_precision_across_record_budgets,normalized_recovery_auc
+CADETS_E3,activity_only,0.00272,0.001469,0.00341
+CADETS_E3,reliability_only,0.000008,0.000021,0.000007
+CADETS_E3,combined_activity_reliability,0.001411,0.00062,0.001519
+CADETS_E3,degree_based,0,0,0
+CADETS_E3,random,0.029917,0.02502,0.033923
+FIVEDIRECTIONS_E3,activity_only,0.152559,0.06892,0.174545
+FIVEDIRECTIONS_E3,reliability_only,0.02264,0.010556,0.023452
+FIVEDIRECTIONS_E3,combined_activity_reliability,0.05779,0.021027,0.058378
+FIVEDIRECTIONS_E3,degree_based,0.056346,0.037835,0.063439
+FIVEDIRECTIONS_E3,random,0.04311,0.03115,0.048682
+THEIA_E3,activity_only,0.07118,0.007262,0.081763
+THEIA_E3,reliability_only,0.000177,0.000063,0.000197
+THEIA_E3,combined_activity_reliability,0.033809,0.003479,0.038501
+THEIA_E3,degree_based,0,0,0
+THEIA_E3,random,0.039275,0.005114,0.043917
