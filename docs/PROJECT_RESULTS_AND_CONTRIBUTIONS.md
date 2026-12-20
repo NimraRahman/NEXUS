@@ -13,7 +13,6 @@
 | RQ3B | Same policies under equal unique-record inspection budgets | 675/675 episodes |
 | Pagination robustness | Chronological, seeded-random and 15-minute stratified response orders | 675/675 episodes; exact chronological replay |
 
-The supplied HGNN notebook contains architecture/training code but no execution outputs. It is not counted as a completed empirical result.
 
 ## 2. Datasets, labels and sample
 
