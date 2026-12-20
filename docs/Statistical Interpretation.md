@@ -83,4 +83,5 @@ The p-values and confidence intervals may use different inferential procedures, 
 
 ## Cross-paper statistical comparison
 
-The 2026 literature reports node-level F1, event-level AP, attack-trail counts, path coverage, returned original-event counts, graph compression ratios, and cross-OS ranking. These statistics measure different phenomena. No cross-paper p-value, pooled effect size, mean F1, or universal ranking is justified without identical datasets, labels, splits, counted units, calibration, operating points, and metric definitions. See docs/2026_LITERATURE_COMPARISON.md.
+The 2026 literature reports node-level F1, event-level AP, attack-trail counts, path coverage, returned original-event counts, graph compression ratios, and cross-OS ranking. These statistics measure different phenomena. No cross-paper p-value, pooled effect size, mean F1, or universal ranking is justified without identical datasets, labels, splits, counted units, calibration, operating points, and metric definitions. See 
+docs/Research Comparison.md.
