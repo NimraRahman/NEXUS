@@ -1,0 +1,16 @@
+dataset,policy,mean_recall_across_node_budgets
+CADETS_E3,activity_only,0.003
+CADETS_E3,reliability_only,0.1707
+CADETS_E3,combined_activity_reliability,0.0039
+CADETS_E3,degree_based,0.907
+CADETS_E3,random,0.0036
+FIVEDIRECTIONS_E3,activity_only,0.2949
+FIVEDIRECTIONS_E3,reliability_only,0.5992
+FIVEDIRECTIONS_E3,combined_activity_reliability,0.4354
+FIVEDIRECTIONS_E3,degree_based,0.8201
+FIVEDIRECTIONS_E3,random,0.013
+THEIA_E3,activity_only,0.2955
+THEIA_E3,reliability_only,0.3033
+THEIA_E3,combined_activity_reliability,0.4001
+THEIA_E3,degree_based,0.604
+THEIA_E3,random,0.0053
