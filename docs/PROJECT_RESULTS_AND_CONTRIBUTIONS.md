@@ -42,6 +42,19 @@ The simulated telemetry-fault classifier reported F1/AP/AUC of 1.0, but test siz
 
 The early V1 EIG strategy recovered 0 proxy-positive events in FiveDirections and THEIA under a 10% event budget, and 2/24 in CADETS (precision 0.0025; recall 0.0833). Random selection recovered means of 3.85, 3.98 and 2.66 proxy-positive events. The early targeted strategy did not demonstrate a consistent advantage.
 
+
+### Additional V1 experimental inventory
+
+The first real-data three-platform run sampled 267,304 events: 120,565 from FiveDirections, 73,759 from THEIA, and 72,980 from CADETS. ThreaTrace mapping coverage differed substantially: 424/762 UUIDs (55.64%) on FiveDirections, 25,354/25,358 (99.98%) on THEIA, and 12,851/12,858 (99.95%) on CADETS. This uneven label coverage is one reason not to treat event/window proxy metrics as directly equivalent between platforms.
+
+| Held-out target | Source domains | V1 LODO AP | V1 LODO ROC-AUC |
+|---|---|---:|---:|
+| FiveDirections | THEIA + CADETS | 0.0667 | 0.5127 |
+| THEIA | FiveDirections + CADETS | 0.0471 | 0.7687 |
+| CADETS | FiveDirections + THEIA | 0.1155 | 0.7632 |
+
+The V1 run completed in 94.89 seconds with process RSS about 1.29 GB in the recorded Colab environment. Its initial trust/observation analysis had many zero activity-alert recalls. The perfect telemetry-fault classifier scores shown above came from small synthetic examples (38, 53, and 91 rows); they are evidence of separability under the generator's labels, not real fault-detection accuracy. The EIG acquisition experiment also failed to establish a consistent advantage over random selection: targeted selection recovered 0/39, 0/41, and 2/24 proxy-positive events on FiveDirections, THEIA, and CADETS, while random selection recovered means of 3.85, 3.98, and 2.66 respectively.
+
 ## 4. V2: event, window and node ranking
 
 ### Event-endpoint proxy ranking
