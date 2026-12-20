@@ -1,7 +1,7 @@
 # 2026 Research Comparison: NEXUS and Related Provenance-Security Work
 
 **Research cut-off:** 20 December 2026  
-**Scope:** NEXUS's complete executed programme and 12 independently identifiable 2026 studies. Peer-reviewed articles and conference papers are distinguished from arXiv preprints.
+**Scope:** NEXUS's complete executed programme and 13 independently identifiable 2026 studies. Peer-reviewed articles and conference papers are distinguished from arXiv preprints.
 
 ## How to read this comparison
 
