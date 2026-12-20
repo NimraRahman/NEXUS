@@ -1,4 +1,3 @@
-# ==================================================================================================
 # NEXUS V2 — COMPLETE THREE-PLATFORM REAL PROVENANCE PIPELINE
 # Single-cell Google Colab implementation
 #
@@ -32,7 +31,6 @@
 # Output:
 #   /content/NEXUS_V2_RESULTS/NEXUS_V2_<timestamp>/
 #   /content/NEXUS_V2_THREE_OS_RESULTS.zip
-# ==================================================================================================
 
 import os, sys, json, re, time, math, random, shutil, zipfile, hashlib, subprocess, warnings, platform
 from pathlib import Path
@@ -41,9 +39,7 @@ from collections import defaultdict
 
 warnings.filterwarnings("ignore")
 
-# --------------------------------------------------------------------------------------------------
 # 0. Runtime / dependencies — verify only; DO NOT downgrade pandas, numpy or pyarrow.
-# --------------------------------------------------------------------------------------------------
 print("=" * 110)
 print("NEXUS V2 | THREE-PLATFORM REAL PROVENANCE RESEARCH")
 print("=" * 110)
@@ -158,9 +154,7 @@ def stage_end(name, token, extra=None):
     print(f"[{name}] {row['seconds']:.1f}s | RSS {row['rss_gb_start']:.2f} -> {row['rss_gb_end']:.2f} GB")
     return row
 
-# --------------------------------------------------------------------------------------------------
 # 1. PIDSMaker configuration and manifest-driven dataset discovery
-# --------------------------------------------------------------------------------------------------
 try:
     from pidsmaker.config.config import DATASET_DEFAULT_CONFIG
 except Exception as exc:
@@ -273,9 +267,7 @@ for spec in DATASETS:
         f"manifest valid"
     )
 
-# --------------------------------------------------------------------------------------------------
 # 2. ThreaTrace UUID ground truth and node-index mapping
-# --------------------------------------------------------------------------------------------------
 def ensure_pidmaker_source():
     if PIDSMaker_SOURCE.exists() and (PIDSMaker_SOURCE / "ground_truth").exists():
         return
@@ -372,9 +364,7 @@ for spec in DATASETS:
 
 pd.DataFrame(GT_AUDIT).to_csv(AUDIT_DIR / "ground_truth_mapping_audit.csv", index=False)
 
-# --------------------------------------------------------------------------------------------------
 # 3. Strict-forward date splitting — split raw days BEFORE sampling/features
-# --------------------------------------------------------------------------------------------------
 def clean_date_list(values):
     out = []
     for x in (values or []):
@@ -540,9 +530,7 @@ for spec in DATASETS:
     )
 pd.DataFrame(SPLIT_AUDIT).to_csv(AUDIT_DIR / "strict_forward_split_audit.csv", index=False)
 
-# --------------------------------------------------------------------------------------------------
 # 4. Manifest-driven deterministic 15-minute stratified event sampling
-# --------------------------------------------------------------------------------------------------
 def quote_ident(name):
     return '"' + str(name).replace('"', '""') + '"'
 
@@ -780,9 +768,7 @@ stage_end("manifest_validation_sampling", sample_token, {
     "total_sampled_events": int(sum(len(x["df"]) for x in SAMPLED.values()))
 })
 
-# --------------------------------------------------------------------------------------------------
 # 5. Causal feature engineering — strictly historical, no future aggregation
-# --------------------------------------------------------------------------------------------------
 def add_hashed_one_hot(frame, raw_col, prefix, n_buckets):
     values = frame[raw_col].fillna("UNKNOWN").astype(str)
     hashed = pd.util.hash_pandas_object(values, index=False).to_numpy(dtype=np.uint64)
@@ -843,9 +829,7 @@ for spec in DATASETS:
     print(f"{name}: causal feature matrix={X.shape}")
 stage_end("causal_feature_engineering", feature_token)
 
-# --------------------------------------------------------------------------------------------------
 # 6. Metric helpers and bootstrap intervals
-# --------------------------------------------------------------------------------------------------
 def safe_metric(fn, y, score):
     try:
         y = np.asarray(y, dtype=int)
@@ -930,9 +914,7 @@ def bootstrap_window_ap(y, score, n_boot=BOOTSTRAP_REPS, seed=SEED):
         return float("nan"), float("nan")
     return float(np.quantile(vals, 0.025)), float(np.quantile(vals, 0.975))
 
-# --------------------------------------------------------------------------------------------------
 # 7. RQ1 — repeated Isolation Forest baseline at three granularities
-# --------------------------------------------------------------------------------------------------
 RQ1_ROWS = []
 REPEATED_ROWS = []
 MODEL_STATE = {}
@@ -1052,9 +1034,7 @@ pd.DataFrame(RQ1_ROWS).to_csv(OUTPUT_DIR / "RQ1_three_granularity_detection.csv"
 pd.DataFrame(REPEATED_ROWS).to_csv(OUTPUT_DIR / "RQ1_repeated_model_metrics.csv", index=False)
 stage_end("RQ1_detection", rq1_token)
 
-# --------------------------------------------------------------------------------------------------
 # 8. RQ2 — missing-event robustness (recompute causal features after event deletion)
-# --------------------------------------------------------------------------------------------------
 FAULT_ROBUSTNESS_ROWS = []
 fault_token = stage_start()
 
@@ -1102,9 +1082,7 @@ pd.DataFrame(FAULT_ROBUSTNESS_ROWS).to_csv(
 )
 stage_end("RQ2_missing_event_recomputation", fault_token)
 
-# --------------------------------------------------------------------------------------------------
 # 9. RQ2 — simulated observability-fault diagnosis (explicitly simulation-only)
-# --------------------------------------------------------------------------------------------------
 def generate_observability_episodes(n_per_mode, seed):
     rng = np.random.default_rng(seed)
     modes = ["healthy", "random_loss", "burst_loss", "ingest_delay", "clock_skew", "queue_pressure", "mixed_fault"]
@@ -1233,9 +1211,7 @@ print(
 )
 stage_end("RQ2_simulated_fault_diagnosis", telemetry_token)
 
-# --------------------------------------------------------------------------------------------------
 # 10. RQ3 — ensemble uncertainty and risk/coverage
-# --------------------------------------------------------------------------------------------------
 risk_coverage_rows = []  # FIX: MUST BE A LIST because the loop below uses .append()
 RQ3_SUMMARY = []
 risk_token = stage_start()
@@ -1288,9 +1264,7 @@ pd.DataFrame(risk_coverage_rows).to_csv(OUTPUT_DIR / "RQ3_risk_coverage.csv", in
 pd.DataFrame(RQ3_SUMMARY).to_csv(OUTPUT_DIR / "RQ3_ensemble_uncertainty_summary.csv", index=False)
 stage_end("RQ3_risk_coverage", risk_token)
 
-# --------------------------------------------------------------------------------------------------
 # 11. RQ4 — EIG-guided evidence acquisition
-# --------------------------------------------------------------------------------------------------
 def node_operation_rows(df, event_scores=None, event_indices=None):
     if event_indices is None:
         event_indices = np.arange(len(df))
@@ -1484,9 +1458,7 @@ pd.DataFrame(RQ4_EIG_ROWS).to_csv(OUTPUT_DIR / "RQ4_EIG_anomaly_comparison.csv",
 pd.DataFrame(RQ4_RANDOM_ROWS).to_csv(OUTPUT_DIR / "RQ4_random_query_repetitions.csv", index=False)
 stage_end("RQ4_EIG_evidence_acquisition", eig_token)
 
-# --------------------------------------------------------------------------------------------------
 # 12. RQ5 — leave-one-dataset-out cross-domain transfer
-# --------------------------------------------------------------------------------------------------
 RQ5_ROWS = []
 cross_token = stage_start()
 for target_spec in DATASETS:
@@ -1548,9 +1520,7 @@ for target_spec in DATASETS:
 pd.DataFrame(RQ5_ROWS).to_csv(OUTPUT_DIR / "RQ5_leave_one_dataset_out.csv", index=False)
 stage_end("RQ5_cross_domain_transfer", cross_token)
 
-# --------------------------------------------------------------------------------------------------
 # 13. RQ6 — end-to-end resource profile and experiment metadata
-# --------------------------------------------------------------------------------------------------
 total_elapsed = time.perf_counter() - PIPELINE_START
 resource_row = {
     "pipeline": "NEXUS_V2",
@@ -1572,9 +1542,7 @@ RESOURCE_ROWS.append(resource_row)
 pd.DataFrame(RESOURCE_ROWS).to_csv(OUTPUT_DIR / "RQ6_end_to_end_resource_profile.csv", index=False)
 pd.DataFrame(STAGE_TIMES).to_csv(OUTPUT_DIR / "RQ6_stage_timing.csv", index=False)
 
-# --------------------------------------------------------------------------------------------------
 # 14. Figures — each is saved and shown inline
-# --------------------------------------------------------------------------------------------------
 def save_plot(path):
     plt.tight_layout()
     plt.savefig(path, dpi=180, bbox_inches="tight")
@@ -1636,9 +1604,7 @@ if not eig_df.empty:
     plt.xticks(rotation=15)
     save_plot(FIG_DIR / "RQ4_query_policy_precision_proxy.png")
 
-# --------------------------------------------------------------------------------------------------
 # 15. Audits, summary and reproducibility manifest
-# --------------------------------------------------------------------------------------------------
 for name in DATASET_INFO:
     # Record the exact selected date lists, timezone, attack windows and label provenance.
     audit = {
@@ -1755,9 +1721,7 @@ run_config = {
     json.dumps(run_config, indent=2, default=str), encoding="utf-8"
 )
 
-# --------------------------------------------------------------------------------------------------
 # 16. Final package
-# --------------------------------------------------------------------------------------------------
 zip_path = Path("/content/NEXUS_V2_THREE_OS_RESULTS.zip")
 if zip_path.exists():
     zip_path.unlink()

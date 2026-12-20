@@ -1,4 +1,3 @@
-# ==================================================================================================
 # NEXUS — OBSERVATION-RELIABILITY EXTENSION STUDY
 # Separate Colab notebook; preserves the completed NEXUS V2 baseline unchanged.
 # One-cell, CPU-first, free/open-source experiment.
@@ -40,7 +39,6 @@
 # - Clones PIDSMaker ground-truth annotations if the source tree is missing.
 # - Uses DuckDB to read source Parquet; exports sampled audit data as gzip CSV so the
 #   research run does not depend on a potentially ABI-incompatible PyArrow writer.
-# ==================================================================================================
 
 import os, sys, re, json, time, math, random, shutil, subprocess, warnings, platform, textwrap
 from pathlib import Path
@@ -51,7 +49,7 @@ import importlib.util
 
 warnings.filterwarnings("ignore")
 
-# ----------------------------------- SELF-CONTAINED COLAB SETUP ------------------------------------
+# SELF-CONTAINED COLAB SETUP
 # This notebook is designed to run in a FRESH Google Colab runtime. It does not assume that
 # PIDSMaker or the V2 runtime packages were installed in another notebook. Install only what is
 # missing; do not pin/downgrade pandas, NumPy, SciPy, scikit-learn, DuckDB or PyArrow.
@@ -183,7 +181,7 @@ for _mod in ["numpy", "pandas", "scipy", "sklearn", "duckdb", "psutil", "joblib"
             "Please restart the Colab runtime once and rerun this same notebook cell."
         ) from _e
 
-# ----------------------------------- CONFIGURATION -------------------------------------------------
+# CONFIGURATION
 SEED = 42
 MAX_EVENTS_PER_15M = 140                  # EXACTLY the V2 sampling cap
 N_ESTIMATORS = 120                       # V2 Isolation Forest setting
@@ -266,7 +264,7 @@ print("Python:", sys.version.split()[0], "| RAM:", round(TOTAL_RAM_GB,2), "GB | 
 print("Dependency and import verification: passed.")
 print("[CHECK] Defensive stage logger and non-empty burst-loss guard are active.", flush=True)
 
-# ----------------------------------- SMALL UTILITIES ------------------------------------------------
+# SMALL UTILITIES
 def rss_gb():
     return float(PROC.memory_info().rss/(1024**3))
 
@@ -390,7 +388,7 @@ def mean_ci(values, confidence=0.95):
         return mean,sd,mean-half,mean+half
     return mean,sd,np.nan,np.nan
 
-# ----------------------------------- PIDSMaker CONFIG / MANIFEST -----------------------------------
+# PIDSMaker CONFIG / MANIFEST
 from pidsmaker.config.config import DATASET_DEFAULT_CONFIG
 
 def ds_config(name):
@@ -459,7 +457,7 @@ for s in DATASETS:
     INFO[s["name"]]={**s,"dir":d,"manifest":man,"tables":tab,"date_to_paths":dict(d2p),"config":ds_config(s["name"])}
     print(f"{s['name']}: {len(d2p)} event partitions; manifest valid")
 
-# ----------------------------------- THREATRACE UUID MAPPING ----------------------------------------
+# THREATRACE UUID MAPPING
 if not (PIDSMaker_SOURCE/"ground_truth").exists():
     if PIDSMaker_SOURCE.exists(): shutil.rmtree(PIDSMaker_SOURCE)
     subprocess.check_call(["git","clone","--depth","1","https://github.com/ubc-provenance/PIDSMaker.git",str(PIDSMaker_SOURCE)])
@@ -487,7 +485,7 @@ for s in DATASETS:
     print(f"{name}: ThreaTrace UUIDs={len(uuids):,}; mapped nodes={len(mapped):,}; tables={counts}")
 pd.DataFrame(GT_AUDIT).to_csv(OUT/"audits"/"ground_truth_mapping.csv",index=False)
 
-# ----------------------------------- STRICT-FORWARD SPLITS: SAME V2 RULES ----------------------------
+# STRICT-FORWARD SPLITS: SAME V2 RULES
 def clean_dates(xs):
     out=[]
     for x in xs or []:
@@ -525,7 +523,7 @@ for s in DATASETS:
     print(f"{n}: train={sp['train_dates']} val={sp['validation_date']} test={sp['test_dates']} ({sp['split_source']})")
 pd.DataFrame(SPLIT_ROWS).to_csv(OUT/"audits"/"strict_forward_split_audit.csv",index=False)
 
-# ----------------------------------- V2 IDENTICAL MANIFEST-DRIVEN SAMPLING ---------------------------
+# V2 IDENTICAL MANIFEST-DRIVEN SAMPLING
 def qi(x): return '"'+str(x).replace('"','""')+'"'
 def psrc(paths): return "["+",".join("'"+p.replace("'","''")+"'" for p in paths)+"]"
 def schema_of(paths):
@@ -653,7 +651,7 @@ for s in DATASETS:
 pd.DataFrame(SAMPLE_ROWS).to_csv(OUT/"audits"/"sampled_population.csv",index=False)
 stage("V2-identical-sampling",t0,m0)
 
-# ----------------------------------- V2 ACTIVITY FEATURES + OBSERVABILITY FEATURES ------------------
+# V2 ACTIVITY FEATURES + OBSERVABILITY FEATURES
 ACT_NUM=["prior_src_count_log","prior_dst_count_log","prior_pair_count_log","prior_minute_count_log","src_interarrival_log","hour_sin","hour_cos"]
 ACT_CAT=[f"op_{i:02d}" for i in range(16)]+[f"src_type_{i:02d}" for i in range(4)]+[f"dst_type_{i:02d}" for i in range(4)]
 ACT_COLS=ACT_NUM+ACT_CAT
@@ -756,7 +754,7 @@ def build_feature_bundle(frame, refstats):
     },index=d.index).replace([np.inf,-np.inf],np.nan).fillna(0).astype(np.float32)
     return d,xa,xo
 
-# ----------------------------------- BASELINE MODELS ------------------------------------------------
+# BASELINE MODELS
 def event_type_signature(df):
     return (df.operation.fillna("UNKNOWN").astype(str)+"|"+
             df.src_type.fillna("UNKNOWN").astype(str)+"|"+
@@ -815,7 +813,7 @@ def aggregate_windows(df,scores,label_col="y_attack_window_proxy"):
     z=pd.DataFrame({"window_id":df.window_id.astype(str).to_numpy(),"score":np.asarray(scores,float),"label":df[label_col].astype(int).to_numpy()})
     return z.groupby("window_id",as_index=False).agg(score=("score","max"),label=("label","max"),events=("label","size"))
 
-# ----------------------------------- OBSERVATION FAULT SIMULATOR -----------------------------------
+# OBSERVATION FAULT SIMULATOR
 FAULT_MODES=["random_event_loss","burst_loss","source_specific_loss","event_type_dependent_loss","delayed_events","clock_drift","incomplete_attributes"]
 DROP_MODES={"random_event_loss","burst_loss","source_specific_loss","event_type_dependent_loss"}
 
@@ -916,7 +914,7 @@ def simulate_fault(df,mode,severity,seed):
     meta={"mode":mode,"requested_severity":float(severity),"actual_drop_fraction":float(len(hidden)/max(1,len(df))),"affected_observed_fraction":float(d._fault_event.mean()) if len(d) else 0.0,"input_events":int(len(df)),"observed_events":int(len(d)),"hidden_events":int(len(hidden)),"achieved_fault_fraction":float(achieved)}
     return d,hidden,meta
 
-# ----------------------------------- RELIABILITY CLASSIFIER ----------------------------------------
+# RELIABILITY CLASSIFIER
 def train_reliability_model(train_df,refstats,seed):
     rng=np.random.default_rng(seed); Xs=[]; ys=[]
     clean=init_observation_columns(train_df)
@@ -944,7 +942,7 @@ def train_reliability_model(train_df,refstats,seed):
     model.fit(X,y)
     return model
 
-# ----------------------------------- SECURITY-AWARE QUERY SCORING ----------------------------------
+# SECURITY-AWARE QUERY SCORING
 def query_recovery(hidden,picked_nodes,gt_nodes):
     pick=set(map(str,picked_nodes))
     if hidden.empty or not pick:
@@ -957,7 +955,7 @@ def query_recovery(hidden,picked_nodes,gt_nodes):
         "recovered_positive_events":recpos,"hidden_positive_events":positives,"hidden_attack_event_recall":float(recpos/max(1,positives)),
         "recovered_event_precision":float(rec.y_event.mean()) if len(rec) else 0.0,"mapped_gt_nodes_recovered":int(len(endpoints & set(gt_nodes)))}
 
-# ----------------------------------- FAIR BASELINES + RELIABILITY TRAINING --------------------------
+# FAIR BASELINES + RELIABILITY TRAINING
 BASELINE_ROWS=[]; BASELINE_CI=[]; BASELINE_SEED_ROWS=[]; MODEL_BUNDLES={}; FAULT_ROWS=[]; QUERY_ROWS=[]; PIDSMaker_ROWS=[]
 for si,s in enumerate(DATASETS):
     name=s["name"]; full=RAW[name]
@@ -1047,7 +1045,7 @@ pd.DataFrame(BASELINE_ROWS).to_csv(OUT/"baseline_comparison_metrics.csv",index=F
 pd.DataFrame(BASELINE_CI).to_csv(OUT/"baseline_ap_bootstrap_ci.csv",index=False)
 pd.DataFrame(BASELINE_SEED_ROWS).to_csv(OUT/"baseline_iforest_seed_sensitivity.csv",index=False)
 
-# ----------------------------------- FAULT TESTS WITH FIXED ORIGINAL LABELS --------------------------
+# FAULT TESTS WITH FIXED ORIGINAL LABELS
 def score_scenario_stream(clean_history, corrupt_part, refs, model_bundle):
     combo=pd.concat([clean_history,corrupt_part],ignore_index=True)
     fd,xa,xo=build_feature_bundle(combo,refs)
@@ -1174,7 +1172,7 @@ if not qraw.empty:
 pd.DataFrame(QUERY_EFFECT_ROWS).to_csv(OUT/"query_policy_paired_effects_ci.csv",index=False)
 
 
-# ----------------------------------- STREAM-LEVEL RELIABILITY AUDIT ---------------------------------
+# STREAM-LEVEL RELIABILITY AUDIT
 # Computationally efficient replacement for the former nested block-rebuild experiment.
 # The former implementation re-ran full-history causal feature engineering for every
 # block x fault mode x severity x repeat (thousands of expensive sorts/groupbys). This
@@ -1205,7 +1203,7 @@ pd.DataFrame(STREAM_CI_ROWS).to_csv(OUT/"observation_fault_stream_metrics_summar
 pd.DataFrame(STREAM_BLOCK_ROWS).to_csv(OUT/"audits"/"observation_fault_stream_block_predictions.csv",index=False)
 print("[RQ2 stream audit] Derived stream-level retention/coverage summaries from completed paired episodes; skipped redundant full-history block rebuilds.", flush=True)
 
-# ----------------------------------- COMPARABLE METRIC AVAILABILITY ---------------------------------
+# COMPARABLE METRIC AVAILABILITY
 metric_availability=[
     {"metric":"Average Precision / PR-AUC","status":"AVAILABLE","why":"Computed from event- and node-level ThreaTrace endpoint-proxy labels."},
     {"metric":"ROC-AUC","status":"AVAILABLE","why":"Computed where both proxy classes occur."},
@@ -1220,7 +1218,7 @@ metric_availability=[
 ]
 pd.DataFrame(metric_availability).to_csv(OUT/"metric_availability_and_limitations.csv",index=False)
 
-# ----------------------------------- OFFICIAL PIDSMaker REFERENCE -----------------------------------
+# OFFICIAL PIDSMaker REFERENCE
 # PIDSMaker's official systems operate on the full graph population. We align calendar dates,
 # ground-truth version and a label-free last-epoch policy, but do NOT merge scores into the V2 sample.
 if RUN_OFFICIAL_PIDSMaker:
@@ -1261,7 +1259,7 @@ else:
         "reason":"Set RUN_OFFICIAL_PIDSMaker=True in a >=32-GB RAM runtime. The official CLI and exact split override are implemented above."})
 pd.DataFrame(PIDSMaker_ROWS).to_csv(OUT/"pidmaker_official_reference_status.csv",index=False)
 
-# ----------------------------------- PLOTS ----------------------------------------------------------
+# PLOTS
 def savefig(path):
     plt.tight_layout(); plt.savefig(path,dpi=170,bbox_inches="tight"); plt.show(); plt.close()
 
@@ -1293,7 +1291,7 @@ if not qdf.empty:
         recovered_event_precision=("recovered_event_precision","mean"))
     qagg.to_csv(OUT/"security_aware_query_aggregates.csv",index=False)
 
-# ----------------------------------- EXPERIMENT CONFIG / SUMMARY ------------------------------------
+# EXPERIMENT CONFIG / SUMMARY
 config={
     "study":"NEXUS observation reliability extension; preserve V2 as frozen baseline",
     "run_stamp":RUN_STAMP,"seed":SEED,"datasets":[x["name"] for x in DATASETS],
@@ -1354,7 +1352,7 @@ summary.extend(["- This is a contribution-oriented study, not a claim that NEXUS
     "- No per-entity attack stages/TTP labels are available; TW-EDP/TTPDP/time-to-detection are not computed."])
 (OUT/"research_summary.md").write_text("\n".join(summary),encoding="utf-8")
 
-# ----------------------------------- PACKAGE --------------------------------------------------------
+# PACKAGE
 import zipfile
 zip_path=Path("/content/NEXUS_OBSERVATION_RELIABILITY_STUDY_RESULTS.zip")
 if zip_path.exists(): zip_path.unlink()

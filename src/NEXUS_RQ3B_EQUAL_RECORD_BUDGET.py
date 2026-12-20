@@ -1,4 +1,3 @@
-# ==================================================================================================
 # NEXUS RQ3B — EQUAL UNIQUE-RECORD-BUDGET EVIDENCE ACQUISITION
 # Standalone Google Colab cell/script. Does NOT rerun the original RQ3 experiment.
 #
@@ -31,7 +30,6 @@
 #   - Random draws are averaged within each corruption episode and are not treated as extra
 #     independent episodes.
 #   - The saved sample audit contains labels, but labels are held out from all ranking inputs.
-# ==================================================================================================
 
 import os, sys, re, json, time, math, random, shutil, zipfile, warnings, hashlib, subprocess
 from pathlib import Path
@@ -42,7 +40,7 @@ from importlib import metadata as _metadata
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 
-# ------------------------------------ DEPENDENCIES -------------------------------------------------
+# DEPENDENCIES
 _REQUIRED = {
     "numpy": "numpy",
     "pandas": "pandas",
@@ -101,7 +99,7 @@ if _pidsmaker_version != "6.0.0":
     ])
 from pidsmaker.config.config import DATASET_DEFAULT_CONFIG
 
-# ------------------------------------ CONFIGURATION ------------------------------------------------
+# CONFIGURATION
 SEED = 42
 MAX_EVENTS_PER_15M = 140  # exact deterministic sample cap used to reconstruct the original RQ3A population
 CORRUPTION_REPEATS = 25
@@ -155,7 +153,7 @@ TRAIN_RELIABILITY_FAULT_MODES = [
 ]
 DROP_MODES = {"random_event_loss", "burst_loss", "source_specific_loss", "event_type_dependent_loss"}
 
-# ------------------------------------ COLAB / STORAGE ------------------------------------------------
+# COLAB / STORAGE
 # This cell reads the exact RQ3A run identified in the user's completed-run log.
 # It does not download datasets or rerun the RQ3A experiment. If a serialized CSV audit has
 # lost rows or invalid timestamps, it reconstructs the same deterministic sample from the
@@ -275,7 +273,7 @@ RAW_METRICS_PATH = OUT / "rq3b_episode_metrics_raw.csv"
 CONFIG_PATH = OUT / "rq3b_configuration.json"
 CONFIG_PATH.write_text(json.dumps({"signature": CONFIG_SIGNATURE, **RQ3B_CONFIG}, indent=2), encoding="utf-8")
 
-# ------------------------------------ SMALL UTILITIES ------------------------------------------------
+# SMALL UTILITIES
 def percentile_rank(reference, values):
     ref = np.sort(np.asarray(reference, dtype=float))
     vals = np.asarray(values, dtype=float)
@@ -578,7 +576,7 @@ def stable_ranking(node_table, score_column):
     ).node_id.astype(str).tolist()
 
 
-# ---------------- RECONSTRUCT / VERIFY THE EXACT RQ3A SAMPLED POPULATIONS ----------------------------
+# RECONSTRUCT / VERIFY THE EXACT RQ3A SAMPLED POPULATIONS
 # The first RQ3B attempt exposed a CSV restoration problem: 74 FIVEDIRECTIONS records were dropped
 # after timestamp parsing with errors="coerce". Do NOT silently discard these records. Recreate the
 # deterministic sampled populations from the already-downloaded Parquet files using the exact RQ3A
@@ -1001,7 +999,7 @@ for ds in DATASETS:
 pd.DataFrame(POPULATION_RESTORE_AUDIT).to_csv(OUT / "rq3b_population_restore_audit.csv", index=False)
 print("[POPULATION RESTORE] All three regenerated populations match the exact RQ3A completion-log counts.", flush=True)
 
-# ------------------------------------ RESTORE POPULATIONS / MODELS -----------------------------------
+# RESTORE POPULATIONS / MODELS
 START_TIME = time.perf_counter()
 RESTORED = {}
 MODEL_RESTORE_AUDIT = []
@@ -1126,7 +1124,7 @@ for ds in DATASETS:
     del train_validation, validation_features, validation_activity, validation_observation
     del x_validation, x_validation_observation, model_bundle
 
-# ------------------------------------ LEAKAGE AUDIT --------------------------------------------------
+# LEAKAGE AUDIT
 probe = pd.DataFrame({
     "src_id": ["a", "b", "c"], "dst_id": ["b", "c", "a"],
     "activity_rank": [0.9, 0.2, 0.5], "fault_probability": [0.1, 0.8, 0.3]
@@ -1147,7 +1145,7 @@ LEAKAGE_AUDIT = {
 }
 (OUT / "rq3b_leakage_audit.json").write_text(json.dumps(LEAKAGE_AUDIT, indent=2))
 
-# ------------------------------------ RECORD-QUERY ORACLE --------------------------------------------
+# RECORD-QUERY ORACLE
 def build_reference_adjacency(test_raw):
     """Build post-ranking evaluator index: node -> sorted unique reference event_row_id list."""
     adjacency = defaultdict(list)
@@ -1242,7 +1240,7 @@ def normalized_recovery_auc(metric_rows, budgets):
     return float(trapz(y, x=x) / max(1e-12, x[-1]))
 
 
-# ------------------------------------ CHECKPOINT / RESUME --------------------------------------------
+# CHECKPOINT / RESUME
 def episode_key(dataset, mode, severity, repeat):
     return (str(dataset), str(mode), float(severity), int(repeat))
 
@@ -1440,7 +1438,7 @@ for ds_index, ds in enumerate(DATASETS):
                 del event_lookup, reference_labels, hidden_flags, y_values, event_ids, random_draw_snapshots
                 del episode_output_rows, out_frame, random_orderings, orderings
 
-# ------------------------------------ SUMMARIES / PAIRED TESTS ---------------------------------------
+# SUMMARIES / PAIRED TESTS
 if not RAW_METRICS_PATH.exists() or RAW_METRICS_PATH.stat().st_size == 0:
     raise RuntimeError("No RQ3B episode metrics exist. Check the preceding errors.")
 raw = pd.read_csv(RAW_METRICS_PATH)
@@ -1615,7 +1613,7 @@ for dataset, group in episode_policy.groupby("dataset", sort=True):
         })
 pd.DataFrame(exploratory_rows).to_csv(OUT / "rq3b_exploratory_reliability_comparisons.csv", index=False)
 
-# ------------------------------------ PLOTS ----------------------------------------------------------
+# PLOTS
 for dataset in [d["name"] for d in DATASETS]:
     plot_data = summary[summary.dataset == dataset].copy()
     if plot_data.empty:
@@ -1656,7 +1654,7 @@ if not overall.empty:
     plt.show()
     plt.close()
 
-# ------------------------------------ REPORT / PACKAGE -----------------------------------------------
+# REPORT / PACKAGE
 report_lines = [
     "# NEXUS RQ3B — Equal unique-record-budget evidence acquisition",
     "",

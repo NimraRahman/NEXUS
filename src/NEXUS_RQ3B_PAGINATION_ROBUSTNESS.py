@@ -1,4 +1,3 @@
-# ==================================================================================================
 # NEXUS RQ3B — PAGINATION-ORDER ROBUSTNESS EXPERIMENT
 # Complete single-cell Google Colab analysis. Reuses the exact RQ3A/RQ3B saved inputs.
 #
@@ -23,7 +22,6 @@
 #     CPU run. The script checkpoints each completed episode to Google Drive and can resume.
 #   - Oracle/backfill simulation only; it is not recovery from the same lossy collector stream.
 #   - Positive event labels are ThreaTrace node-level endpoint-touch proxies, not verified event truth.
-# ==================================================================================================
 
 import os, sys, json, time, math, hashlib, warnings, zipfile, subprocess, importlib.util
 from pathlib import Path
@@ -32,7 +30,7 @@ from collections import defaultdict, deque
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 
-# ------------------------------------ DEPENDENCIES -------------------------------------------------
+# DEPENDENCIES
 _REQUIRED = {
     "numpy": "numpy", "pandas": "pandas", "sklearn": "scikit-learn",
     "scipy": "scipy", "joblib": "joblib", "matplotlib": "matplotlib",
@@ -52,7 +50,7 @@ import matplotlib.pyplot as plt
 from scipy.stats import wilcoxon
 from IPython.display import display, Markdown
 
-# ------------------------------------ COLAB / INPUT PATHS ------------------------------------------
+# COLAB / INPUT PATHS
 try:
     from google.colab import drive
 except Exception as exc:
@@ -80,7 +78,7 @@ if not BASELINE_METRICS_PATH.is_file():
 if not MODEL_RESTORE_AUDIT_PATH.is_file():
     raise FileNotFoundError(f"RQ3B model-restore audit is missing: {MODEL_RESTORE_AUDIT_PATH}")
 
-# ------------------------------------ LOCKED EXPERIMENT CONFIG -------------------------------------
+# LOCKED EXPERIMENT CONFIG
 SEED = 42
 PAGINATION_SEED = 20261220
 CORRUPTION_REPEATS = 25
@@ -166,7 +164,7 @@ RAW_PATH = OUT / "rq3b_pagination_episode_metrics_raw.csv"
     json.dumps({"signature": CONFIG_SIGNATURE, **CONFIG}, indent=2), encoding="utf-8"
 )
 
-# ------------------------------------ ORIGINAL RQ3B CHECKPOINT --------------------------------------
+# ORIGINAL RQ3B CHECKPOINT
 model_restore = pd.read_csv(MODEL_RESTORE_AUDIT_PATH)
 if not {"dataset", "model_source"}.issubset(model_restore.columns):
     raise RuntimeError("RQ3B model restore audit does not contain dataset/model_source fields.")
@@ -178,7 +176,7 @@ for ds in DATASETS:
             "This robustness test is designed to retain the exact saved models; stopping rather than silently refitting."
         )
 
-# ------------------------------------ FEATURE / MODEL UTILITIES ------------------------------------
+# FEATURE / MODEL UTILITIES
 def percentile_rank(reference, values):
     ref = np.sort(np.asarray(reference, dtype=float))
     vals = np.asarray(values, dtype=float)
@@ -397,7 +395,7 @@ def build_node_rankings(selection_events):
 def stable_ranking(node_table, score_column):
     return node_table.sort_values([score_column, "node_id"], ascending=[False, True], kind="mergesort").node_id.astype(str).tolist()
 
-# ------------------------------------ LOAD SAVED POPULATIONS / MODELS -------------------------------
+# LOAD SAVED POPULATIONS / MODELS
 EXPECTED_POPULATION = {
     d["name"]: {"total": d["rows"], "train": d["train"], "validation": d["validation"],
                 "test": d["test"], "test_proxy_positive": d["positive"]} for d in DATASETS
@@ -499,7 +497,7 @@ for ds_index, ds in enumerate(DATASETS):
     del full, train_raw, validation_raw, train_nolabel, validation_nolabel, train_validation
     del validation_features, validation_activity, validation_observation, x_validation, x_validation_observation, model_bundle
 
-# ------------------------------------ PAGINATION ORDERS ---------------------------------------------
+# PAGINATION ORDERS
 def _stable_node_seed(dataset_name, episode_seed, node_id):
     token = f"{PAGINATION_SEED}|{dataset_name}|{episode_seed}|{node_id}".encode("utf-8")
     return int.from_bytes(hashlib.sha256(token).digest()[:8], "little", signed=False)
@@ -622,7 +620,7 @@ def normalized_recovery_auc(metric_rows, budgets):
     trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
     return float(trapz(y, x=x) / max(1e-12, x[-1]))
 
-# ------------------------------------ CHECKPOINT / RESUME --------------------------------------------
+# CHECKPOINT / RESUME
 def episode_key(dataset, mode, severity, repeat):
     return (str(dataset), str(mode), float(severity), int(repeat))
 
@@ -821,7 +819,7 @@ for ds_index, ds in enumerate(DATASETS):
                 del pagination_orders, event_lookup, ref_y, hidden_flags, y_values, event_ids
                 del random_draw_snapshots, random_draw_aucs, episode_rows, episode_frame, orderings, random_orderings
 
-# ------------------------------------ VERIFY COMPLETION ---------------------------------------------
+# VERIFY COMPLETION
 if not RAW_PATH.is_file() or RAW_PATH.stat().st_size == 0:
     raise RuntimeError("No pagination robustness results were written.")
 raw = pd.read_csv(RAW_PATH)
@@ -829,7 +827,7 @@ actual_episodes = raw[["dataset", "fault_mode", "severity", "repeat"]].drop_dupl
 if actual_episodes != TOTAL_EPISODES:
     raise RuntimeError(f"Pagination robustness run incomplete: {actual_episodes}/{TOTAL_EPISODES} episodes. Checkpoint saved; rerun this cell to resume.")
 
-# ------------------------------------ CHRONOLOGICAL REPRODUCTION CHECK -------------------------------
+# CHRONOLOGICAL REPRODUCTION CHECK
 baseline = pd.read_csv(BASELINE_METRICS_PATH)
 KEYS = ["dataset", "fault_mode", "severity", "repeat", "policy", "record_budget"]
 CHECK_METRICS = [
@@ -869,7 +867,7 @@ if not chronology_pass:
         "No pagination robustness inference will be finalized. Inspect the baseline reproduction CSVs."
     )
 
-# ------------------------------------ RANKING AUDIT -------------------------------------------------
+# RANKING AUDIT
 # Each episode has one ranking hash across all three page-order conditions. This verifies that
 # pagination is the only changed factor in this experiment.
 rhash = raw.groupby(["dataset", "fault_mode", "severity", "repeat"], as_index=False).agg(
@@ -882,7 +880,7 @@ if not (rhash.n_pagination_methods.eq(3).all() and rhash.n_ranking_hashes.eq(1).
 rhash["same_rankings_reused_across_pagination_methods"] = True
 rhash.to_csv(OUT / "rq3b_pagination_ranking_identity_audit.csv", index=False)
 
-# ------------------------------------ STATISTICAL UTILITIES ------------------------------------------
+# STATISTICAL UTILITIES
 def stratified_bootstrap_ci(frame, value_column, strata=("fault_mode", "severity"), seed=BOOTSTRAP_SEED, reps=BOOTSTRAP_REPS):
     work = frame[list(strata) + [value_column]].dropna()
     groups = []
@@ -991,7 +989,7 @@ for (dataset, pagination_method, policy), group in episode_policy.groupby(["data
 overall = pd.DataFrame(overall_rows)
 overall.to_csv(OUT / "rq3b_pagination_overall_policy_summary.csv", index=False)
 
-# ------------------------------------ PAIRED PAGINATION EFFECTS -------------------------------------
+# PAIRED PAGINATION EFFECTS
 # Primary family: recall + normalized AUC. Secondary family: record-budget precision.
 pagination_comparisons = []
 pagination_primary_p = []
@@ -1029,7 +1027,7 @@ pagination_pairs["ci_positive"] = pagination_pairs.paired_stratified_bootstrap_c
 pagination_pairs["ci_negative"] = pagination_pairs.paired_stratified_bootstrap_ci95_high < 0
 pagination_pairs.to_csv(OUT / "rq3b_pagination_paired_comparisons.csv", index=False)
 
-# ------------------------------------ POLICY COMPARISONS UNDER EACH PAGINATION -----------------------
+# POLICY COMPARISONS UNDER EACH PAGINATION
 policy_comparisons = []
 for (dataset, pagination_method), group in episode_policy.groupby(["dataset", "pagination_method"], sort=True):
     for metric in ["mean_recall_across_record_budgets", "normalized_recovery_auc", "mean_precision_across_record_budgets"]:
@@ -1058,7 +1056,7 @@ policy_pairs["ci_positive"] = policy_pairs.paired_stratified_bootstrap_ci95_low 
 policy_pairs["ci_negative"] = policy_pairs.paired_stratified_bootstrap_ci95_high < 0
 policy_pairs.to_csv(OUT / "rq3b_policy_paired_comparisons_by_pagination.csv", index=False)
 
-# ------------------------------------ PLOTS ---------------------------------------------------------
+# PLOTS
 for ds in DATASETS:
     dataset = ds["name"]
     for method in PAGINATION_METHODS:
@@ -1107,7 +1105,7 @@ for ds in DATASETS:
     plt.show()
     plt.close(fig)
 
-# ------------------------------------ REPORT / ARCHIVE ----------------------------------------------
+# REPORT / ARCHIVE
 report = []
 report += [
     "# NEXUS RQ3B — Pagination-order robustness",

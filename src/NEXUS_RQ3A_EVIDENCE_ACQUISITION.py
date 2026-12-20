@@ -1,4 +1,3 @@
-# ==================================================================================================
 # NEXUS RQ3 — SECURITY-AWARE EVIDENCE ACQUISITION UNDER INCOMPLETE PROVENANCE OBSERVATIONS
 # Complete, self-contained Google Colab experiment (single notebook cell).
 #
@@ -36,7 +35,6 @@
 # - aggregate metrics and paired deltas with bootstrap CIs
 # - overall per-dataset paired summary, selection/leakage audit, configuration, plots, report, ZIP
 # - separate output directory; does not overwrite previous NEXUS results
-# ==================================================================================================
 
 import os, sys, re, json, time, math, random, shutil, subprocess, warnings, zipfile
 from pathlib import Path
@@ -48,7 +46,7 @@ from importlib import metadata
 warnings.filterwarnings("ignore")
 
 
-# ------------------------------------ GOOGLE DRIVE STORAGE -------------------------------------------
+# GOOGLE DRIVE STORAGE
 # Mount Drive before creating or downloading any project files.
 from google.colab import drive
 drive.mount("/content/drive")
@@ -56,7 +54,7 @@ MYDRIVE_ROOT = Path("/content/drive/MyDrive")
 if not MYDRIVE_ROOT.exists():
     raise FileNotFoundError("Google Drive was mounted, but /content/drive/MyDrive is unavailable.")
 
-# ------------------------------------ CONFIGURATION ------------------------------------------------
+# CONFIGURATION
 SEED = 42
 MAX_EVENTS_PER_15M = 140
 N_ESTIMATORS = 120
@@ -102,7 +100,7 @@ DATASETS = [
 
 random.seed(SEED)
 
-# ------------------------------------ DEPENDENCY SETUP ------------------------------------------------
+# DEPENDENCY SETUP
 def pip_install(packages, label):
     print(f"[SETUP] Installing missing {label}: {packages}", flush=True)
     subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check"] + list(packages))
@@ -162,7 +160,7 @@ print("=" * 104)
 print(f"Python {sys.version.split()[0]} | NumPy {np.__version__} | Pandas {pd.__version__} | DuckDB {duckdb.__version__}")
 print(f"Total RAM {TOTAL_RAM_GB:.2f} GB | CPU cores {os.cpu_count()} | output {OUT}")
 
-# ------------------------------------ SMALL UTILITIES ------------------------------------------------
+# SMALL UTILITIES
 def rss_gb():
     return float(PROC.memory_info().rss / (1024 ** 3))
 
@@ -252,7 +250,7 @@ def append_csv(rows, path):
     frame.to_csv(path, mode="a", header=not path.exists(), index=False)
 
 
-# ------------------------------------ PIDSMaker DATA / MANIFEST --------------------------------------
+# PIDSMaker DATA / MANIFEST
 def ds_config(name):
     for key, value in DATASET_DEFAULT_CONFIG.items():
         if str(key).upper() == name.upper():
@@ -333,7 +331,7 @@ for ds in DATASETS:
     }
     print(f"{ds['name']}: {len(date_to_paths)} event partitions; manifest valid.")
 
-# ------------------------------------ THREATRACE NODE MAPPING ----------------------------------------
+# THREATRACE NODE MAPPING
 if not (PIDSMaker_SOURCE / "ground_truth").exists():
     if PIDSMaker_SOURCE.exists():
         shutil.rmtree(PIDSMaker_SOURCE)
@@ -381,7 +379,7 @@ for ds in DATASETS:
     print(f"{name}: ThreaTrace UUIDs={len(uuids):,}; mapped nodes={len(mapped_nodes):,}; table counts={table_counts}")
 pd.DataFrame(GT_AUDIT).to_csv(OUT / "audits" / "ground_truth_mapping.csv", index=False)
 
-# ------------------------------------ STRICT-FORWARD SPLITS ------------------------------------------
+# STRICT-FORWARD SPLITS
 def clean_dates(values):
     result = []
     for value in values or []:
@@ -452,7 +450,7 @@ for ds in DATASETS:
     print(f"{name}: train={split['train_dates']} | validation={split['validation_date']} | test={split['test_dates']} ({split['split_source']})")
 pd.DataFrame(SPLIT_AUDIT).to_csv(OUT / "audits" / "strict_forward_split_audit.csv", index=False)
 
-# ------------------------------------ DUCKDB PARQUET SAMPLING ----------------------------------------
+# DUCKDB PARQUET SAMPLING
 def qi(value):
     return '"' + str(value).replace('"', '""') + '"'
 
@@ -615,7 +613,7 @@ for ds in DATASETS:
     print(f"{name}: sampled={len(frame):,}; test={audit['test_events']:,}; test proxy positives={audit['test_proxy_positive_events']:,}", flush=True)
 pd.DataFrame(SAMPLE_AUDIT).to_csv(OUT / "audits" / "sampled_population.csv", index=False)
 
-# ------------------------------------ ACTIVITY / OBSERVABILITY FEATURES ------------------------------
+# ACTIVITY / OBSERVABILITY FEATURES
 ACT_NUM = [
     "prior_src_count_log", "prior_dst_count_log", "prior_pair_count_log", "prior_minute_count_log",
     "src_interarrival_log", "hour_sin", "hour_cos"
@@ -724,7 +722,7 @@ def build_feature_bundle(frame, refstats):
     }, index=d.index).replace([np.inf, -np.inf], np.nan).fillna(0).astype(np.float32)
     return d, activity, observation
 
-# ------------------------------------ BASELINE SCORING / FAULT SIMULATOR -----------------------------
+# BASELINE SCORING / FAULT SIMULATOR
 def fit_iforest(activity_matrix, seed):
     if len(activity_matrix) < 2:
         raise RuntimeError("Insufficient training events for Isolation Forest")
@@ -885,7 +883,7 @@ def train_reliability_model(train_frame, refstats, seed):
     model.fit(X, y)
     return model
 
-# ------------------------------------ LEAKAGE-SAFE NODE RANKING --------------------------------------
+# LEAKAGE-SAFE NODE RANKING
 SELECTION_COLUMNS = ["src_id", "dst_id", "activity_rank", "fault_probability"]
 FORBIDDEN_SELECTION_TOKENS = {
     "y_event", "y_attack_window_proxy", "gt_label", "ground_truth", "event_uuid",
@@ -965,7 +963,7 @@ LEAKAGE_AUDIT = assert_selection_inputs_are_clean()
 (OUT / "audits" / "selection_leakage_audit.json").write_text(json.dumps(LEAKAGE_AUDIT, indent=2))
 print("[AUDIT] Selection allowlist/leakage contract passed.")
 
-# ------------------------------------ ORACLE METRICS FOR SELECTED NODES ------------------------------
+# ORACLE METRICS FOR SELECTED NODES
 def endpoint_index(values, candidate_index):
     return candidate_index.get_indexer(pd.Series(values).astype(str))
 
@@ -1044,7 +1042,7 @@ def evaluate_ordering(order_indices, candidate_count, budgets, hidden_src_idx, h
     return rows, normalized_auc
 
 
-# ------------------------------------ FIT TRAIN-ONLY MODELS ------------------------------------------
+# FIT TRAIN-ONLY MODELS
 MODEL_BUNDLES = {}
 for ds_index, ds in enumerate(DATASETS):
     name = ds["name"]
@@ -1102,7 +1100,7 @@ for ds_index, ds in enumerate(DATASETS):
     }, OUT / "audits" / f"{name.lower()}_rq3_models.joblib")
     print(f"[MODEL] {name}: train={len(train_raw):,}, validation={len(validation_raw):,}, test={len(test_raw):,}; train-only models fitted.", flush=True)
 
-# ------------------------------------ MAIN RQ3 EPISODES ------------------------------------------------
+# MAIN RQ3 EPISODES
 RAW_METRICS_PATH = OUT / "rq3_episode_metrics_raw.csv"
 AUC_RAW_PATH = OUT / "rq3_episode_auc_raw.csv"
 SELECTED_NODES_PATH = OUT / "rq3_deterministic_selected_nodes.csv.gz"
@@ -1311,7 +1309,7 @@ for ds_index, ds in enumerate(DATASETS):
                     flush=True
                 )
 
-# ------------------------------------ AGGREGATION / PAIRED STATISTICS --------------------------------
+# AGGREGATION / PAIRED STATISTICS
 if not RAW_METRICS_PATH.exists() or not AUC_RAW_PATH.exists():
     raise RuntimeError("No RQ3 results were produced. Check the preceding error or progress output.")
 raw = pd.read_csv(RAW_METRICS_PATH)
@@ -1477,7 +1475,7 @@ overall_delta_df = pd.DataFrame(overall_delta_rows)
 overall_df.to_csv(OUT / "rq3_overall_policy_summary.csv", index=False)
 overall_delta_df.to_csv(OUT / "rq3_overall_paired_summary.csv", index=False)
 
-# ------------------------------------ PLOTS -----------------------------------------------------------
+# PLOTS
 # Plot equal-weight means across fault/severity conditions for each dataset and strategy.
 plot_data = episode_means.groupby(["dataset", "policy", "query_budget"], as_index=False).agg(
     recall=("hidden_attack_event_recall", "mean"), precision=("recovered_event_precision", "mean"),
@@ -1541,7 +1539,7 @@ if not trade.empty:
     plt.show()
     plt.close()
 
-# ------------------------------------ CONFIGURATION AND RESEARCH REPORT --------------------------------
+# CONFIGURATION AND RESEARCH REPORT
 config = {
     "study": "NEXUS RQ3 — Security-aware evidence acquisition under incomplete provenance observations",
     "run_stamp": RUN_STAMP,
@@ -1677,7 +1675,7 @@ report.extend([
 ])
 (OUT / "rq3_research_report.md").write_text("\n".join(report), encoding="utf-8")
 
-# ------------------------------------ PACKAGE ---------------------------------------------------------
+# PACKAGE
 zip_path = RESULTS_ROOT / f"NEXUS_RQ3_EVIDENCE_ACQUISITION_{RUN_STAMP}.zip"
 if zip_path.exists():
     zip_path.unlink()
