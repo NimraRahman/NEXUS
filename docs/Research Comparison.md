@@ -1,4 +1,4 @@
-# 2026 Research Comparison: NEXUS and Related Provenance-Security Work
+# Research Comparison: NEXUS and Related Provenance-Security Work
 
 
 
