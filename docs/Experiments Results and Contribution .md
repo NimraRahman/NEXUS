@@ -1,7 +1,5 @@
 # NEXUS: Complete Experimental Results and Research Contributions
 
-**Status:** completed empirical programme. This report keeps exploratory, detector, observation-reliability, evidence-acquisition and pagination experiments separate. Metrics from different protocols are not pooled into one score.
-
 ## 1. Experimental inventory
 
 | Stage | Scope | Status |
@@ -204,4 +202,3 @@ These discrepancies do not undo completion or exact baseline reproduction, but t
 4. **Platform-dependent findings:** different strategies lead in Windows, Linux and FreeBSD; cross-domain transfer is also weak.
 5. **Transparent labels and oracle assumptions:** the event proxy and independent backfill source are explicit.
 
-NEXUS has not demonstrated a production-ready IDS, real collector-fault diagnosis, recovery from the same lossy stream, live automated response or cross-paper superiority.
