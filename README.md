@@ -148,8 +148,7 @@ The notebooks and scripts retain experiment code; the committed notebooks do not
 - RQ3A/RQ3B use an independent retained-reference/backfill oracle. They do not recover events permanently deleted from the same collector.
 - RQ3 is post-window forensic triage, not live online incident response.
 - Twenty random orderings are averaged within each episode; they are not 20 independent corruption repetitions.
-- Published 2026 metrics use different datasets, labels, splits, counted units, and metric definitions. Cross-paper p-values or universal rankings are not justified.
 
 ## Research claims
 
-Describe NEXUS as a **completed empirical study of observation reliability and budget-aware forensic evidence acquisition under incomplete provenance observations**. Do not describe it as a validated production IDS or claim that it outperforms published detector systems.
+NEXUS project is an **empirical study of observation reliability and budget-aware forensic evidence acquisition under incomplete provenance observations**. 
