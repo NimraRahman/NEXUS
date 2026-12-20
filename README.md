@@ -18,7 +18,7 @@ NEXUS is a completed empirical research prototype studying how missing, delayed,
 | RQ3B | Same policies under equal unique-record inspection budgets | 675/675 episodes completed |
 | Pagination robustness | Chronological, seeded-random, and 15-minute stratified within-node response order | 675/675 episodes; exact chronological replay |
 
-The complete results and contributions are in [docs/PROJECT_RESULTS_AND_CONTRIBUTIONS.md](docs/PROJECT_RESULTS_AND_CONTRIBUTIONS.md). The comparison with **12 other 2026 studies** is in [docs/2026_LITERATURE_COMPARISON.md](docs/2026_LITERATURE_COMPARISON.md).
+The complete results and contributions are in [docs/PROJECT_RESULTS_AND_CONTRIBUTIONS.md](docs/PROJECT_RESULTS_AND_CONTRIBUTIONS.md). The comparison with **13 other 2026 studies** is in [docs/2026_LITERATURE_COMPARISON.md](docs/2026_LITERATURE_COMPARISON.md).
 
 ## Main quantitative findings
 
