@@ -11,7 +11,6 @@ NEXUS is a completed empirical research prototype studying how missing, delayed,
 | Stage | Scope | Evidence status |
 |---|---|---|
 | Exploratory V1 | Early event/window ranking, synthetic fault diagnosis, trust gating, EIG targeting, cross-dataset transfer | Executed exploratory run; weak/unstable detection and acquisition results |
-| HGNN prototype | Heterogeneous GraphSAGE model on a synthetic DARPA-inspired graph | Notebook retained as **unexecuted exploratory code**; not a completed result |
 | V2 | Event/node/window anomaly ranking; event-loss robustness; selective prediction; EIG; leave-one-dataset-out transfer; resource profile | Executed and completed |
 | Observation Reliability Extension | Clean baselines plus seven injected observation-fault families | Executed and completed; mixed platform-specific results |
 | RQ3A | Activity, reliability, combined, degree, and random policies under fixed node-query budgets | 675/675 episodes completed |
@@ -81,7 +80,7 @@ The final 675-episode run reproduced all 13,500 chronological baseline metric ro
 
 ## Repository structure
 
-- notebooks/ — Colab-oriented notebooks for V2, observation reliability, RQ3A, RQ3B, and pagination; the HGNN exploratory prototype is in notebooks/archive/.
+- notebooks/ — Colab-oriented notebooks for the completed V2, observation-reliability, RQ3A, RQ3B, and pagination experiments.
 - src/ — standalone Python implementations of the completed experiments.
 - src/archive/ — exploratory source and status notes.
 - results/ — compact result matrices, CSV tables, and figures.
