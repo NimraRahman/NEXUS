@@ -1,0 +1,4 @@
+dataset,platform,test_events,endpoint_proxy_positives,proxy_prevalence,average_precision,roc_auc,precision,recall,f1,balanced_accuracy
+FIVEDIRECTIONS_E3,Windows,26880,3031,0.11276,0.120028,0.564273,0.071429,0.013857,0.023211,0.495481
+THEIA_E3,Linux,29540,469,0.015877,0.131587,0.925624,0.161784,0.518124,0.246575,0.737408
+CADETS_E3,FreeBSD,38500,5340,0.138701,0.130857,0.520555,0.072805,0.006367,0.01171,0.496655
