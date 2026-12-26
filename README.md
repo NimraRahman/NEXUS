@@ -162,3 +162,7 @@ Within the broader programme, NEXUS provides the evidence-quality and acquisitio
 **Current boundary:** NEXUS is an empirical and methodological study with platform-dependent findings and important label and transfer limitations. It does not establish a strong general-purpose three-platform detector or a complete evidence-assured defence system. Its results should not be combined with MIRAGE metrics without harmonising datasets, labels, splits and evaluation protocols.
 
 Related work: [MIRAGE](https://github.com/NimraRahman/MIRAGE) investigates provenance-guided threat attribution and response-safety trade-offs. The overarching questions and planned NEXUS–MIRAGE study are documented in the [Evidence-Assured AI Cyber Defence research programme](https://github.com/NimraRahman/NimraRahman/tree/main/research-programme).
+
+## Reproducibility audit
+
+See the [NEXUS reproducibility audit](docs/Reproducibility%20Audit.md) for the current record of existing scripts, datasets, baselines, repeated corruption episodes, statistical checks, known limitations and the next validation steps.
