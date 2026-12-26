@@ -151,4 +151,14 @@ The notebooks and scripts retain experiment code; the committed notebooks do not
 
 ## Research claims
 
-NEXUS project is an **empirical study of observation reliability and budget-aware forensic evidence acquisition under incomplete provenance observations**. 
+NEXUS project is an **empirical study of observation reliability and budget-aware forensic evidence acquisition under incomplete provenance observations**.
+
+## Relationship to the Evidence-Assured AI Cyber Defence Research Programme
+
+NEXUS is a core part of my research into **evidence reliability and budget-aware security investigation**. It examines how missing, delayed and unreliable host telemetry affects provenance-based analysis, and how evidence-acquisition policies behave under different inspection-budget definitions.
+
+Within the broader programme, NEXUS provides the evidence-quality and acquisition perspective. Its results motivate further investigation of how observation faults influence downstream threat attribution and when an analysis should request more evidence or abstain.
+
+**Current boundary:** NEXUS is an empirical and methodological study with platform-dependent findings and important label and transfer limitations. It does not establish a strong general-purpose three-platform detector or a complete evidence-assured defence system. Its results should not be combined with MIRAGE metrics without harmonising datasets, labels, splits and evaluation protocols.
+
+Related work: [MIRAGE](https://github.com/NimraRahman/MIRAGE) investigates provenance-guided threat attribution and response-safety trade-offs. The overarching questions and planned NEXUS–MIRAGE study are documented in the [Evidence-Assured AI Cyber Defence research programme](https://github.com/NimraRahman/NimraRahman/tree/main/research-programme).
