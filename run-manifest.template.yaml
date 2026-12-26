@@ -1,0 +1,49 @@
+schema_version: "1.0"
+project: "NEXUS"
+experiment_track: "TODO: V2 | observation_reliability | RQ3A | RQ3B | pagination"
+code:
+  git_commit: "TODO"
+  entrypoint: "TODO"
+  notebook_or_script: "TODO"
+data:
+  source: "DARPA Transparent Computing Engagement 3 via PIDSMaker-compatible distribution"
+  dataset_revision: "TODO"
+  retrieved_at_utc: "TODO"
+  file_manifest_sha256: "TODO"
+  label_source: "ThreaTrace"
+  label_semantics: "TODO: node label or endpoint-touch event proxy"
+  split_definition: "TODO: exact temporal boundaries and fallback rules"
+  sampling_cap: "TODO"
+  sampled_population_hash: "TODO"
+randomness:
+  data_seed: "TODO"
+  model_seed: "TODO"
+  fault_seed: "TODO"
+  policy_order_seed: "TODO"
+  independent_repetition_unit: "TODO: episode / model run / other"
+faults:
+  family: "TODO"
+  severity: "TODO"
+  repetitions: "TODO"
+acquisition:
+  budget_type: "TODO: distinct node queries | unique event records"
+  budget_values: []
+  deduplication_key: "TODO"
+  pagination_order: "TODO"
+environment:
+  python: "TODO"
+  operating_system: "TODO"
+  hardware: "TODO"
+  packages_lockfile_or_freeze_sha256: "TODO"
+outputs:
+  run_directory: "TODO"
+  metrics_files: []
+  figures: []
+  output_manifest_sha256: "TODO"
+statistics:
+  confidence_interval_method: "TODO"
+  resampling_unit: "TODO"
+  paired_comparison_definition: "TODO"
+  multiplicity_correction: "TODO"
+known_deviations_or_warnings:
+  - "TODO: list skipped runs, known label limits, oracle assumptions or unresolved statistical checks"
