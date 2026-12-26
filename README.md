@@ -166,3 +166,5 @@ Related work: [MIRAGE](https://github.com/NimraRahman/MIRAGE) investigates prove
 ## Reproducibility audit
 
 See the [NEXUS reproducibility audit](docs/Reproducibility%20Audit.md) for the current record of existing scripts, datasets, baselines, repeated corruption episodes, statistical checks, known limitations and the next validation steps.
+
+For every new experiment, retain a completed copy of the [run-manifest template](run-manifest.template.yaml) with the run outputs.
