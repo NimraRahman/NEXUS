@@ -1,10 +1,28 @@
 # NEXUS
 
+### **N**etworked **E**vidence e**X**traction for **U**nreliable **S**ystems
+
 **Budget-Aware Security Evidence Acquisition under Incomplete Provenance Observations**
 
 NEXUS is a completed empirical research project studying how missing, delayed, and unreliable host telemetry affects provenance-based intrusion detection and post-alert forensic evidence acquisition. The experiments use DARPA Transparent Computing Engagement 3 (E3) data from **Windows (FIVEDIRECTIONS), Linux (THEIA), and FreeBSD (CADETS)**.
 
 > **Research positioning:** NEXUS is an empirical and methodological study, not a state-of-the-art or production-ready provenance intrusion-detection system. Its main contributions concern observation-fault analysis, investigation-budget semantics, platform-dependent evidence-acquisition results, and pagination-order sensitivity.
+
+## Research vision
+
+NEXUS is part of a broader cybersecurity research vision focused on building trustworthy, resilient, human-centred and accountable digital systems. The long-term direction connects five complementary research pillars:
+
+1. **End-to-End AI Trust and Verification:** Establishing assurance across the AI lifecycle through integrity, provenance, transparency, continuous verification and trustworthy operation.
+2. **Adaptive Cybersecurity:** Developing intelligent, context-aware and resilient security mechanisms that respond to evolving threats, incomplete observations and changing system conditions.
+3. **Human-Centred Systems:** Integrating explainability, meaningful human oversight, safety, accessibility and user agency into intelligent and security-critical systems.
+4. **Sovereign AI Infrastructure:** Exploring secure, resilient and independently governed AI infrastructure, including trusted data, models, computing environments and digital supply chains.
+5. **Governance and Accountability:** Advancing auditability, verifiable decision-making, responsible AI governance, clear accountability and evidence-based security assurance.
+
+## Current empirical focus
+
+The current NEXUS implementation focuses specifically on **provenance-based security investigation and budget-aware threat-evidence acquisition under incomplete and unreliable host telemetry**. Its experiments examine observation faults, event and node ranking, cross-dataset transfer, fixed node-query budgets, equal unique-record inspection budgets and pagination-order sensitivity across Windows, Linux and FreeBSD provenance datasets.
+
+The five pillars describe the broader research direction; they should not be read as claims that every capability—particularly sovereign AI infrastructure or end-to-end AI governance—has already been implemented or experimentally validated in this repository. The empirical scope and limitations of the current project remain defined by the experiments reported below.
 
 ## Research programme
 
